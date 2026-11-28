@@ -11,4 +11,11 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
     },
   });
   const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw Object.assign(new Error(body
+  if (!res.ok) {
+    throw Object.assign(new Error(body?.error?.message || "Request failed"), {
+      status: res.status,
+      body,
+    });
+  }
+  return body as T;
+}
