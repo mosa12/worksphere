@@ -25,7 +25,14 @@ export function createApp() {
   app.use(rateLimit({ windowMs: 60_000, max: 300 }));
 
   app.use(healthRouter);
-  app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDoc));
+  // Raw JSON spec (for Postman import, codegen, etc.)
+app.get("/api-docs/swagger.json", (_req, res) => {
+  res.setHeader("Content-Type", "application/json");
+  res.json(swaggerDoc);
+});
+
+// Interactive UI at /api-docs
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDoc));
 
   const v1 = express.Router();
   v1.use(authRouter);
