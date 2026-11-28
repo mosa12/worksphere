@@ -22,7 +22,24 @@ const worker = new Worker(
       return;
     }
     // Simulated email/push send (swap for real provider in Assessment 08)
-    logger.info({ eventId, taskId, newStatus }, "notification sent");
+    const res = await fetch("https://api.resend.com/emails", {
+  method: "POST",
+  headers: {
+    "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    from: "WorkSphere <onboarding@resend.dev>",
+    to: "hossainmosaraf981@gmail.com",
+    subject: `Task updated: ${taskId}`,
+    text: `Status changed to ${newStatus}. Version: ${version}.`,
+  }),
+});
+if (!res.ok) {
+  const err = await res.text();
+  throw new Error(`Resend email failed: ${res.status} ${err}`);
+}
+logger.info({ eventId, taskId }, "email sent via Resend");
   },
   { connection: redis, concurrency: 5 }
 );

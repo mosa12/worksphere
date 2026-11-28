@@ -1,16 +1,23 @@
 import "./globals.css";
-import { Nav } from "@/components/Nav";
 import { Providers } from "@/components/Providers";
+import { Sidebar } from "@/components/Sidebar";
 
-export const metadata = { title: "WorkSphere", description: "Multi-tenant project management" };
+export const metadata = {
+  title: "WorkSphere — Project Management",
+  description: "Multi-tenant project and task management",
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>
+      <body className="min-h-screen bg-slate-50">
         <Providers>
-          <Nav />
-          <main className="max-w-5xl mx-auto p-6">{children}</main>
+          <div className="flex min-h-screen">
+            <Sidebar />
+            <main className="flex-1 overflow-x-hidden">
+              <div className="mx-auto max-w-6xl px-6 py-8">{children}</div>
+            </main>
+          </div>
         </Providers>
       </body>
     </html>
